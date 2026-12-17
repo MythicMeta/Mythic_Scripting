@@ -1490,7 +1490,7 @@ async def create_operator(
 
 
 async def create_apitoken(mythic: mythic_classes.Mythic,
-                          operation_id: int,
+                          operation_id: int = None,
                           operator_id: int = None,
                           name: str = None,
                           scopes: List[str] = None) -> str:
@@ -1519,7 +1519,7 @@ async def create_apitoken(mythic: mythic_classes.Mythic,
         mythic=mythic,
         query=create_apitoken_mutation,
         variables={
-            "operation_id": operation_id,
+            "operation_id": operation_id if operation_id is not None else mythic.current_operation_id,
             "operator_id": operator_id,
             "name": name,
             "scopes": scopes if scopes is not None else ["*"],

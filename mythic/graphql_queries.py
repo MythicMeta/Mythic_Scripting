@@ -2,8 +2,8 @@ from gql import gql
 
 create_apitoken = gql(
     """
-    mutation createAPITokenMutation($operator_id: Int, $name: String, $scopes: [String!]){
-        createAPIToken(operator_id: $operator_id, name: $name, scopes: $scopes){
+    mutation createAPITokenMutation($operation_id: Int!, $operator_id: Int, $name: String, $scopes: [String!]!){
+        createAPIToken(operation_id: $operation_id, operator_id: $operator_id, name: $name, scopes: $scopes){
             id
             token_value
             status
